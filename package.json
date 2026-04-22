@@ -1,0 +1,25 @@
+{
+	"name": "zhconv-report",
+	"version": "0.1.0",
+	"description": "Detect Simplified/Traditional Chinese character errors in zhwiki conversion rules",
+	"license": "GPL-3.0-or-later",
+	"author": "PexEric",
+	"scripts": {
+		"build": "tsc && npm run bundle",
+		"bundle": "esbuild reports/src/*.ts --charset=utf8 --bundle --minify --target=es2019 --format=iife --sourcemap --outdir=reports/dist",
+		"toolforge": "bash scan-toolforge.sh"
+	},
+	"dependencies": {
+		"unbzip2-stream": "^1.4.3",
+		"xml-stream": "^0.4.5"
+	},
+	"devDependencies": {
+		"@types/node": "^20.19.0",
+		"@types/unbzip2-stream": "^1.4.3",
+		"esbuild": "^0.25.0",
+		"typescript": "^5.8.0"
+	},
+	"engines": {
+		"node": "^20.19.0 || ^22.13.0"
+	}
+}

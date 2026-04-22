@@ -1,0 +1,7 @@
+node_modules/
+dist/
+reports/dist/
+reports/data/
+temp/
+results/
+*.bz2

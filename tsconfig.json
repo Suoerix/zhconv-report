@@ -1,0 +1,21 @@
+{
+	"include": [
+		"src/*.ts"
+	],
+	"compilerOptions": {
+		"target": "ES2024",
+		"module": "NodeNext",
+		"allowSyntheticDefaultImports": true,
+		"rootDir": "src",
+		"outDir": "dist",
+		"alwaysStrict": true,
+		"noImplicitAny": true,
+		"noImplicitThis": true,
+		"noUncheckedIndexedAccess": true,
+		"strictBindCallApply": true,
+		"strictFunctionTypes": true,
+		"strictNullChecks": true,
+		"useUnknownInCatchVariables": true,
+		"skipLibCheck": true
+	}
+}
