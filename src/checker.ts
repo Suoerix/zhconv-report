@@ -4,6 +4,7 @@
 
 import type {CharsetData} from './charsets.js';
 import type {ConversionRule} from './parser.js';
+import {cleanVariantText} from './cleaner.js';
 
 /* ------------------------------------------------------------------ */
 /*  Public types                                                      */
@@ -52,9 +53,12 @@ export function checkRule(
 	const errors: ConvError[] = [];
 
 	for (const [code, text] of rule.variants) {
+		// Clean markup before checking (strip comments, link targets, etc.)
+		const cleaned = cleanVariantText(text);
+
 		if (HANS_VARIANTS.has(code)) {
 			// Simplified variant should NOT contain Traditional-exclusive chars
-			const bad = findChars(text, charsets.hantChars);
+			const bad = findChars(cleaned, charsets.hantChars);
 			if (bad.length > 0) {
 				errors.push({
 					page,
@@ -72,7 +76,7 @@ export function checkRule(
 
 		if (HANT_VARIANTS.has(code)) {
 			// Traditional variant should NOT contain Simplified-exclusive chars
-			const bad = findChars(text, charsets.hansChars);
+			const bad = findChars(cleaned, charsets.hansChars);
 			if (bad.length > 0) {
 				errors.push({
 					page,

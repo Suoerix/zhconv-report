@@ -75,3 +75,41 @@ for (const e of errors2) {
 }
 
 console.log('\n=== All tests passed ===');
+
+// 4. Test cleaner
+import {cleanVariantText} from './cleaner.js';
+console.log('\n=== Testing cleaner ===');
+
+// HTML comments should be removed
+const c1 = cleanVariantText('朝鮮民主主義人民共和國 <!-- 不要删！否则会出现错误转换！ -->');
+console.log('  Comment stripped:', JSON.stringify(c1));
+console.log('  No 删:', !c1.includes('删'));  // true
+
+// Piped link: only display text checked
+const c2 = cleanVariantText('[[结果和缘由|因果報應]]');
+console.log('  Piped link:', JSON.stringify(c2));
+console.log('  Has 因果:', c2.includes('因果'));  // true
+console.log('  No 缘由:', !c2.includes('缘由'));  // true
+
+// Plain link: target checked (it is displayed)
+const c3 = cleanVariantText('[[结果和缘由]]');
+console.log('  Plain link:', JSON.stringify(c3));
+console.log('  Has 缘由:', c3.includes('缘由'));  // true
+
+// File link: skip filename, keep caption
+const c4 = cleanVariantText('[[File:汉高帝十二年郡国.png|500px|center|thumb|前195年，漢高帝十二年的漢朝疆域。]]');
+console.log('  File link:', JSON.stringify(c4));
+console.log('  No 汉高帝十二年郡国:', !c4.includes('汉高帝十二年郡国'));  // true
+console.log('  Has 漢朝疆域:', c4.includes('漢朝疆域'));  // true
+
+// Template: skip name and param keys, keep values
+const c5 = cleanVariantText('{{并列图像 | 图像1 = 二里頭文化遺址.svg | 图像2 = 二里头一号宫殿.png | 汉高帝十二年郡国.png |2=古都洛陽-hant.svg }}');
+console.log('  Template:', JSON.stringify(c5));
+console.log('  No 并列图像:', !c5.includes('并列图像'));  // true
+console.log('  No 图像1:', !c5.includes('图像1'));  // true
+console.log('  Has 二里頭:', c5.includes('二里頭'));  // true
+console.log('  Has 二里头:', c5.includes('二里头'));  // true
+console.log('  Has 汉高帝:', c5.includes('汉高帝'));  // true
+console.log('  Has 古都洛陽:', c5.includes('古都洛陽'));  // true
+
+console.log('\n=== Cleaner tests done ===');
